@@ -24,6 +24,21 @@
   scrollbar-width: thin;
 }
 .editor-modal .tool-buttons > * { flex: none; }
+.studio-pro-link {
+  gap: 5px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.studio-pro-link span {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #ffe3a1;
+  color: #603b00;
+  font: 700 11px/1.1 system-ui, sans-serif;
+}
+.studio-pro-link:hover, .studio-pro-link:focus-visible {
+  background: var(--fp-brand-bg-soft-strong);
+}
 .editor-modal .editor-canvas-wrapper[data-v-503f2bee] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;

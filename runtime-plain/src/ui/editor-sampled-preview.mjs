@@ -220,7 +220,7 @@ export function mountSampledPreview({ overlay, el, getSettings, commit }) {
     (event) => {
       if (!session || event.target.closest("dialog")) return;
       const target = event.target.closest(
-        ".tool-buttons > *, .editor-actions-bar > *, .editor-bottom-bar > *, .frame-nav-btn, .editor-frame-tile:not([aria-current=true]), .editor-close-btn",
+        ".tool-buttons > :not(a), .editor-actions-bar > *, .editor-bottom-bar > *, .frame-nav-btn, .editor-frame-tile:not([aria-current=true]), .editor-close-btn",
       );
       if (!target) return;
       event.stopImmediatePropagation();
