@@ -1,0 +1,201 @@
+/* Keep the acquisition area, frame preview and inline video on the same two tracks. */
+.intake-layout {
+  --intake-gutter: clamp(12px, 1.2vw, 20px);
+  --intake-height: clamp(360px, 100dvh - 308px, 720px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(302px, 32%, 354px);
+  gap: var(--intake-gutter);
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.intake-layout > * { min-width: 0; }
+.page-body:has(.intake-layout.step1-grid) .workspace-heading h1 { font-size: clamp(21px, 2vw, 29px); }
+.page-body:has(.intake-layout.step1-grid) .workspace-heading p { display: none; }
+.step-content:has(> .fp-video-inline[open]) > .intake-start { display: none; }
+.intake-start { min-height: clamp(350px, 100dvh - 340px, 540px); }
+.intake-start .upload-area {
+  border-radius: var(--fp-radius-lg);
+  background-image:
+    radial-gradient(ellipse 50% 75%, var(--fp-brand-bg-soft) 22%, transparent 90%),
+    radial-gradient(#cedbf1 0.8px, transparent 1px);
+  background-position: center;
+  background-size: cover, 16px 16px;
+}
+.intake-art { width: clamp(98px, 10vw, 138px); margin-bottom: 16px; color: var(--fp-brand); }
+.intake-start .upload-hint { margin: 2px 0 22px; font-size: 13px; line-height: 1.6; }
+.intake-start .btn-primary { gap: 8px; min-width: 100px; color: white; }
+
+.intake-formats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(16px, 2vw, 30px);
+  background-color: var(--fp-bg-muted);
+  border: 1px solid var(--fp-panel-line);
+  border-radius: var(--fp-radius-lg);
+}
+.intake-formats h2 { margin: 0; font-size: 15px; color: var(--fp-ink); }
+.intake-formats dl { display: grid; gap: 20px; margin: 24px 0; }
+.intake-formats dt,
+.intake-formats .upload-drop-hint { display: flex; align-items: center; gap: 10px; }
+.intake-formats dt { font-weight: 600; font-size: 14px; }
+.intake-formats dd { margin: 4px 0 0 30px; color: var(--fp-text-muted); font-size: 12px; line-height: 1.6; }
+.intake-formats svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--fp-brand);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intake-formats .upload-drop-hint {
+  margin: 0;
+  border-top: 1px solid var(--fp-panel-line);
+  padding-top: 16px;
+  color: var(--fp-text-secondary);
+  line-height: 1.6;
+  font-size: 12px;
+}
+.intake-formats .upload-drop-hint svg { stroke: var(--fp-success); }
+
+/* Scroll only the controls when space is tight. The preview and action stay accessible. */
+.intake-layout > .step1-grid-preview,
+.intake-layout > .step1-grid-config {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: var(--intake-height);
+  min-height: 0;
+  max-width: none;
+}
+.intake-layout .step1-confirm-preview-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  border-radius: var(--fp-radius-lg);
+}
+.intake-layout .split-preview-mode-switch { align-self: center; }
+.intake-layout .intake-settings {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--intake-gutter);
+  scrollbar-width: thin;
+}
+.intake-layout .step-actions {
+  flex: none;
+  padding: 12px var(--intake-gutter);
+  margin: 0;
+  border-top: 1px solid var(--fp-panel-line);
+}
+.intake-layout .step-actions .btn-primary {
+  box-sizing: border-box;
+  width: 100%;
+  font-weight: 600;
+}
+.intake-settings .step1-config-header {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  font-size: 14px;
+}
+.intake-settings .step1-grid-reselect,
+.intake-settings .step1-grid-reselect .btn-text-primary {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 28px;
+}
+.intake-layout .step1-config-header .info-filename {
+  color: var(--fp-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.intake-layout .step1-config-header .info-meta-text {
+  flex: none;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+.intake-settings .sheet-options-trigger,
+.intake-settings .split-panel-header {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--fp-panel-line);
+}
+.intake-settings .sheet-options-trigger {
+  display: flex;
+  justify-content: space-between;
+  font: 600 14px var(--fp-font);
+  color: var(--fp-brand);
+}
+.intake-settings .sheet-options-trigger[aria-expanded=true] { padding-bottom: 0; }
+.intake-settings .sheet-options-trigger + .sheet-split-panel .split-panel-header {
+  border-top: 0;
+  margin: 0;
+}
+.intake-settings .sheet-split-panel { --split-label-w: 4.4em; --split-order-label-w: 5em; }
+.intake-settings :is(.split-panel-section, .split-panel-body, .split-panel-params) { gap: 10px; }
+.intake-settings .split-panel-pair { gap: 12px; }
+.intake-settings .split-panel-field { gap: 6px; }
+.intake-settings .split-panel-field-threshold-inline { grid-template-columns: auto 66px; }
+.intake-settings .split-panel-field-threshold-inline .split-panel-input { width: 66px; }
+.intake-settings .split-panel-input { max-width: none; height: 30px; }
+.intake-settings .split-panel-input:focus-within { border-color: var(--fp-brand); }
+.intake-settings .split-panel-toggle-wrap { min-height: 24px; }
+
+/* Rows / columns accept input even before enabling a split. Other fields do not. */
+.intake-settings .split-panel-body-disabled { opacity: 1; filter: none; }
+.intake-settings .split-panel-body-disabled .split-panel-field-label { color: var(--fp-text-muted); }
+.intake-settings .split-panel-body-disabled .split-panel-input { background: white; color: var(--fp-ink); }
+.intake-settings .split-panel-body-disabled :is(.split-panel-section-disabled, .split-panel-params-disabled) {
+  display: none;
+}
+
+dialog.fp-video-inline { box-shadow: none; }
+.fp-video-range .intake-layout,
+.fp-video-range .intake-layout .step1-grid-preview { padding-top: 0; }
+.intake-layout .fp-video-stage { border-radius: var(--fp-radius-lg); overflow: hidden; }
+.intake-layout .fp-video-section,
+.intake-layout .fp-video-fps {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fp-panel-line);
+}
+.intake-layout .fp-video-section .section-label { margin-bottom: 12px; }
+.intake-layout .fp-video-meta { margin: 0 10px; }
+.intake-layout .fp-video-estimate { padding: 0 12px; height: 42px; }
+.intake-layout .fp-video-controls input[type=range] { width: 0; }
+.intake-layout .fp-video-controls { white-space: nowrap; }
+
+/* At tablet widths the workflow navigation occupies an extra row. */
+@media (min-width: 841px) and (max-width: 1160px) {
+  .intake-layout { --intake-height: clamp(344px, 100dvh - 354px, 650px); }
+}
+
+/* In document order, a touch user sees the material, controls, then the action. */
+@media (max-width: 840px) {
+  .intake-layout { grid-template-columns: minmax(0, 1fr); }
+  .intake-start .upload-area { padding-block: 28px; }
+  .intake-formats dl { gap: 14px; margin: 18px 0; }
+  .intake-layout > .step1-grid-preview { height: clamp(212px, 70vw, 48dvh); }
+  .intake-layout > .step1-grid-config { height: auto; }
+  .intake-layout .intake-settings { overflow: visible; }
+  .intake-settings .split-panel-input { height: 34px; }
+  .intake-settings .split-panel-toggle-wrap { min-height: 32px; }
+  .intake-settings .split-panel-checkbox-row { min-height: 30px; }
+  .intake-layout .step1-grid-reselect { line-height: 34px; }
+  .fp-video-range:not(.fp-video-inline) { padding: 12px; }
+}
+@media (max-width: 430px) {
+  .intake-settings .split-panel-field:not(.split-panel-field-threshold-inline) { grid-template-columns: 1fr; gap: 4px; }
+  .intake-settings .split-panel-pair .split-panel-field-label { width: auto; }
+  .intake-settings .split-panel-checkbox-row { gap: 5px; }
+  .intake-settings .split-panel-trim-row { gap: 5px; }
+  .intake-settings .seg-item { padding-inline: 8px; }
+  .intake-layout .step1-grid-preview .fp-video-controls { padding-inline: 6px; }
+}

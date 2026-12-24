@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>视频取帧、批量编辑与精灵图打包｜X-Frame-Work 游戏动画帧工作台</title>
+<meta name="description" content="在浏览器中从视频、GIF 或图片序列提取游戏动画帧。逐帧修边、批量编辑、调整动作顺序，导出透明 PNG 序列或精灵图，无需注册即可开始。">
+<link rel="icon" href="/runtime-plain/styles/favicon.ico">
+<link rel="stylesheet" href="/landing/home.css">
+<link rel="stylesheet" href="/landing/locale.css">
+<link rel="preload" as="image" href="/landing/blade-4.8df6378680a8c46f.webp">
+<script type="module" src="/landing/home.mjs"></script>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" class="svg-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="aqua" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#38a7ff" stop-opacity="0"/><stop offset=".44" stop-color="#54fbdf"/><stop offset=".75" stop-color="#e3ffe0"/><stop offset="1" stop-color="#91f7ff" stop-opacity=".21"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#83f6ff" stop-opacity=".34"/><stop offset=".6" stop-color="#2a7ffb" stop-opacity=".23"/><stop offset="1" stop-color="#2975ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#080e1d" stop-opacity=".2"/><stop offset="1" stop-color="#030817" stop-opacity=".96"/></linearGradient>
+<pattern id="alpha" width="22" height="22" patternUnits="userSpaceOnUse"><path fill="#1f3453" d="M0 0h22v22H0z"/><path fill="#162a45" d="M0 0h11v11H0zm11 11h11v11H11z"/></pattern>
+</defs></svg>
+<div class="wrap">
+<header class="header"><a href="#top" class="brand" aria-label="X-Frame-Work 首页"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="9" y="6" width="17" height="16" rx="3" stroke="#8cf4e2" stroke-width="1.5"/><rect x="5" y="10" width="17" height="16" rx="3" stroke="#aacbff" stroke-width="1.5"/><path fill="#a8faec" d="m11 14 6 4-6 4Z"/></svg><span>X-Frame-<em>Work</em><small>GAME FRAME STUDIO</small></span></a><nav class="nav" aria-label="首页导航"><a href="#preview">动作演示</a><a href="#workflow">制作流程</a><a class="lang-switch" lang="en" hreflang="en" href="/landing/en.html">English</a><a class="btn top" href="/">工作台</a></nav></header>
+<main id="top"><section class="hero" aria-labelledby="hero-title">
+<div class="headline"><span class="kicker"><i></i> 游戏动画帧工作台</span><h1 id="hero-title">让游戏动作，<span>逐帧成形。</span></h1><p class="intro">把视频、动图或图片变成可编辑帧。逐帧修边、批量编辑，导出透明 PNG 序列与精灵图。</p><div class="actions"><a class="btn primary" href="/"><span aria-hidden="true">↑</span> 开始制作</a><a class="btn" id="demo" href="#preview"><span aria-hidden="true">▷</span> 看动作演示</a></div><p class="privacy"><b aria-hidden="true">◇</b> 浏览器本地处理 · 无需注册即可开始</p></div>
+<div role="region" class="studio" id="preview" aria-label="动作与帧序列交互演示">
+<div class="studio-top"><strong><span class="dots"><i></i><i></i><i></i></span>BLADE_01 <span class="demo-label">/ DEMO</span></strong><div role="group" class="mode" aria-label="演示颜色"><button id="scene" type="button" aria-pressed="true">场景预览</button><button id="transparency" type="button" aria-pressed="false">透明帧</button></div></div>
+<div class="stage"><svg id="stage-art" viewBox="0 0 600 330" role="img" aria-label="白发剑客挥剑斩出青色弧光">
+<ellipse cx="355" cy="149" rx="236" ry="139" fill="url(#halo)"/>
+<g fill="none" stroke="#568eba" opacity=".42"><ellipse cx="334" cy="165" rx="177" ry="117"/><ellipse cx="334" cy="165" rx="211" ry="139" stroke-dasharray="4 6"/><path d="M334 20v278M100 166h460" stroke-dasharray="3 6"/></g>
+<path d="m0 238 81-47 47 12 70-45 45 31 26-8 33 24 53-27 24 6 40-26 34 23 32-15 115 59v90H0z" fill="#10203c" opacity=".84"/>
+<path d="m0 256 82-26 45 10 40-11 28 16 54-12 48 16 42-9 41-19 31 8 39-13 66 19 84-25v110H0z" fill="url(#floor)"/>
+<path d="M0 266h600M35 285h530m-470 18h410M276 252l-56 78m87-78 37 78m-7-78 134 78m-225-78-165 78" stroke="#4b8db4" fill="none" opacity=".31"/>
+<path d="M0 265h95m39 0h47m192 0h132m24 0h25M21 272h53m357 0h88" stroke="#8bd7ee" fill="none" opacity=".5"/>
+<rect id="transparency-grid" width="600" height="330" fill="url(#alpha)" visibility="hidden"/>
+<image id="source-frame" href="/landing/blade-4.8df6378680a8c46f.webp" x="121" y="7" width="378" height="315" preserveAspectRatio="xMidYMid meet"/>
+<g stroke="#b3dbe7" stroke-width="1.3" fill="none" opacity=".65"><path d="M160 40h18m-18 0v18M528 40h-18m18 0v18M160 247h18m-18 0v-18M528 247h-18m18 0v-18"/></g>
+</svg><div class="hud"><b id="hud-frame">FRAME 04 / 06</b><span id="hud-name">回旋</span></div><span class="hud bottom-hud">● 剑客连招 / ALPHA</span></div>
+<div role="group" class="track" aria-label="剑客六帧连招"><button class="keyframe" type="button" data-frame="0" aria-label="第 1 帧：准备" aria-pressed="false"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-1.2f906a7991bc4d29.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>01</button><button class="keyframe" type="button" data-frame="1" aria-label="第 2 帧：起手" aria-pressed="false"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-2.9c011086a9d66760.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>02</button><button class="keyframe" type="button" data-frame="2" aria-label="第 3 帧：横扫" aria-pressed="false"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-3.634ddb6c6ac1aba0.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>03</button><button class="keyframe" type="button" data-frame="3" aria-label="第 4 帧：回旋" aria-pressed="true"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-4.8df6378680a8c46f.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>04</button><button class="keyframe" type="button" data-frame="4" aria-label="第 5 帧：上挑" aria-pressed="false"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-5.125c968a72052c84.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>05</button><button class="keyframe" type="button" data-frame="5" aria-label="第 6 帧：落势" aria-pressed="false"><svg viewBox="0 0 96 54" aria-hidden="true"><rect width="96" height="54" fill="url(#alpha)" rx="4"/><image href="/landing/blade-6.9037542749b60c4d.webp" x="17" y="0" width="62" height="54" preserveAspectRatio="xMidYMid meet"/></svg>06</button></div><div class="studio-foot"><button id="play" class="play" type="button" aria-label="播放动作演示">▷ 播放</button><span id="motion-error" role="status" hidden></span><span id="output-label">6 个选帧 · PNG 序列 / 精灵图</span></div>
+</div></section>
+<section class="proof" aria-label="核心能力"><div class="feature"><span class="sym" aria-hidden="true">⌖</span><div><strong>逐帧修边</strong><small>处理透明边缘和残色</small></div></div><div class="feature"><span class="sym" aria-hidden="true">⇄</span><div><strong>批量编辑</strong><small>一次设定，整组动作统一</small></div></div><div class="feature"><span class="sym" aria-hidden="true">▦</span><div><strong>导出游戏资源</strong><small>透明 PNG 序列 · 精灵图</small></div></div></section>
+<section class="workflow" id="workflow"><div class="eyebrow">FROM SOURCE TO SPRITES</div><h2>一个动作，三步做成资源</h2><div class="flow"><div><h3><b>01</b>取帧</h3><p>导入视频、GIF 或图片序列，选出要用的帧。</p></div><div><h3><b>02</b>修帧</h3><p>修透明边、统一色调，整理动作顺序。</p></div><div><h3><b>03</b>打包</h3><p>导出透明 PNG 序列或精灵图，交给游戏项目。</p></div></div></section></main>
+<footer class="page-foot"><span>X-Frame-Work · 游戏动画帧工作台</span><a href="/LICENSE.txt">GPL-3.0</a><a href="#top">返回首屏 ↑</a></footer></div>
+</body></html>

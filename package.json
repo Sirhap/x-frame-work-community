@@ -1,0 +1,19 @@
+{
+  "name": "x-frame-work-community",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs --serve",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.6",
+    "gifsicle-wasm-browser": "1.5.19",
+    "jszip": "3.10.2",
+    "mediabunny": "1.55.2",
+    "playwright": "1.65.2"
+  }
+}

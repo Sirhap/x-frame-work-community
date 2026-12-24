@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/runtime-plain/styles/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64" />
+    <link rel="icon" href="/runtime-plain/styles/brand-mark.svg" type="image/svg+xml" />
+    <title>X-Frame-Work-视频转序列帧动画/半透明特效/GIF/精灵图/MP4一站式平台</title>
+    <link rel="modulepreload" href="/runtime-plain/src/ui/next-page.mjs" />
+    <link rel="stylesheet" href="/runtime-plain/styles/theme.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/base.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/app.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/shell.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/steps.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/editor-sampled-preview.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/editor-cut.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/workspace.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/layout-workbench.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/layout-intake.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/layout-editor.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/layout-organize.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/layout-export.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/workbench-refresh.css" />
+    <link rel="stylesheet" href="/runtime-plain/styles/workbench-refresh-ends.css" />
+    <script defer src="/static/vendor/jszip-3.10.2-jszip.min.js"></script>
+    <script defer src="/static/vendor/pako-1.0.11-pako.min.js"></script>
+    <script defer src="/static/vendor/upng-js-2.1.0-UPNG.min.js"></script>
+    <script type="module">
+      import { mountIntakePage } from "/runtime-plain/src/ui/next-page.mjs";
+      const root = document.getElementById("plain-page-body");
+      mountIntakePage(root, {
+        onNext: (frames) => {
+          globalThis.__plainFrames = frames;
+        },
+      }).then((api) => {
+        globalThis.__plainPage = api;
+      }).catch((error) => {
+        console.error("[plain] 页面挂载失败", error);
+        root.textContent = "页面加载失败：" + error.message;
+      });
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <uni-app>
+        <uni-page>
+          <uni-page-wrapper>
+            <uni-page-body id="plain-page-body"></uni-page-body>
+          </uni-page-wrapper>
+        </uni-page>
+      </uni-app>
+    </div>
+
+    <noscript>
+      <div style="padding: 40px 20px; max-width: 800px; margin: 0 auto; font-family: system-ui, sans-serif">
+        <h1>X-Frame-Work - 视频转序列帧动画 / 半透明特效 / 精灵图 / GIF / MP4 一站式平台</h1>
+        <p>该工具需要启用 JavaScript 才能运行。</p>
+      </div>
+    </noscript>
+
+  </body>
+</html>

@@ -1,0 +1,359 @@
+<uni-view data-v-bc67b3c8="" class="step2-tabbar" role="tablist" aria-label="整理 / 编辑"
+  ><uni-view data-v-bc67b3c8="" class="step2-tabbar-item" role="tab" aria-selected="false"
+    ><uni-text data-v-bc67b3c8="" class="step2-tabbar-icon"><span>✏️</span></uni-text
+    ><uni-text data-v-bc67b3c8="" class="step2-tabbar-text"><span>编辑</span></uni-text></uni-view
+  ><uni-view
+    data-v-bc67b3c8=""
+    class="step2-tabbar-item step2-tabbar-item-active"
+    role="tab"
+    aria-selected="true"
+    ><uni-text data-v-bc67b3c8="" class="step2-tabbar-icon"><span>🗂️</span></uni-text
+    ><uni-text data-v-bc67b3c8="" class="step2-tabbar-text"><span>整理</span></uni-text></uni-view
+  ></uni-view
+>
+<div class="organizer-workspace">
+  <uni-view class="drag-cancel-zone" style="display: none"
+    ><uni-view class="drag-cancel-zone-icon fp-icon-close"></uni-view
+    ><uni-text class="drag-cancel-zone-text"><span>拖到此处取消本次移动</span></uni-text></uni-view
+  ><uni-view class="organize-split"
+    ><uni-view class="animation-preview-section"
+      ><uni-view class="section-label-row"
+        ><h3 class="section-label">
+          <svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m10 8 6 4-6 4z" /></svg
+          >动画预览
+        </h3>
+        <uni-text class="section-label-subtitle"><span>#001</span></uni-text
+        ><uni-text class="section-label-subtitle"><span>· 0.70s</span></uni-text></uni-view
+      >
+      <uni-view class="thumbnail-display-switch" role="group" aria-label="缩略图显示方式"
+            ><uni-view class="thumbnail-display-options"
+              ><button type="button" class="thumbnail-display-option thumbnail-display-option-active">
+                <span>编辑画面</span></button
+              ><button type="button" class="thumbnail-display-option"><span>原始画面</span></button></uni-view
+            ></uni-view
+          >
+      <uni-view class="animation-preview-container"
+        ><uni-image class="animation-preview-img"
+          ><div
+            style="background-image: url('{{previewUrl}}'); background-position: center center; background-size: contain;"
+          ></div>
+          <span></span><img src="{{previewUrl}}" alt="" draggable="false" /></uni-image
+        ><uni-view class="fp-canvas-frame-inner fp-canvas-frame"
+          ><uni-view class="fp-canvas-frame-corner fp-canvas-frame-corner-tl"></uni-view
+          ><uni-view class="fp-canvas-frame-corner fp-canvas-frame-corner-tr"></uni-view
+          ><uni-view class="fp-canvas-frame-corner fp-canvas-frame-corner-bl"></uni-view
+          ><uni-view class="fp-canvas-frame-corner fp-canvas-frame-corner-br"></uni-view></uni-view></uni-view
+      ><uni-view class="preview-nav"
+        ><uni-view class="preview-nav-btn"
+          ><uni-view class="preview-nav-icon fp-icon-triangle-left"></uni-view></uni-view
+        ><uni-text class="preview-frame-info"><span>第</span></uni-text
+        ><uni-input class="preview-frame-input"
+          ><div class="uni-input-wrapper">
+            <div class="uni-input-placeholder input-placeholder" style="display: none"></div>
+            <input
+              aria-label="预览帧序号"
+              type="number"
+              maxlength="140"
+              step="0.000000000000000001"
+              enterkeyhint="done"
+              pattern="[0-9]*"
+              class="uni-input-input"
+              autocomplete="off"
+            /></div></uni-input
+        ><uni-text class="preview-frame-info"><span>/2帧</span></uni-text
+        ><uni-view class="preview-nav-btn"
+          ><uni-view class="preview-nav-icon fp-icon-triangle-right"></uni-view></uni-view
+        ><uni-slider class="preview-frame-slider"
+          ><div class="uni-slider-wrapper">
+            <div class="uni-slider-tap-area">
+              <div class="uni-slider-handle-wrapper">
+                <div class="uni-slider-handle" style="left: 0%"></div>
+                <div class="uni-slider-thumb"></div>
+                <div class="uni-slider-track"></div>
+              </div>
+            </div>
+            <span class="uni-slider-value" style="display: none">1</span>
+          </div></uni-slider
+        ><button type="button" class="preview-play-btn" aria-label="播放或暂停">
+          <uni-view data-v-92c22fe6="" class="play-icon-root"
+            ><uni-view data-v-92c22fe6="" class="play-icon-pause"
+              ><uni-view data-v-92c22fe6="" class="play-icon-bar"></uni-view
+              ><uni-view data-v-92c22fe6="" class="play-icon-bar"></uni-view></uni-view
+          ></uni-view></button></uni-view
+      ><uni-view class="speed-control"
+        ><uni-text class="speed-label"><span>播放速度</span></uni-text
+        ><uni-text class="speed-text"><span>慢</span></uni-text
+        ><uni-slider class="speed-slider"
+          ><div class="uni-slider-wrapper">
+            <div class="uni-slider-tap-area">
+              <div class="uni-slider-handle-wrapper">
+                <div class="uni-slider-handle" style="left: 33.3333%"></div>
+                <div class="uni-slider-thumb"></div>
+                <div class="uni-slider-track"></div>
+              </div>
+            </div>
+            <span class="uni-slider-value" style="display: none">200</span>
+          </div></uni-slider
+        ><uni-text class="speed-text"><span>快</span></uni-text></uni-view
+      ></uni-view
+    ><uni-view class="step2-toolbar">
+      <details class="organizer-fold organizer-tools-fold">
+        <summary class="section-label" role="button"><svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+              <circle cx="9" cy="7" r="2" />
+              <circle cx="15" cy="17" r="2" /></svg
+            >整理工具</summary>
+        <uni-view class="toolbar-row toolbar-row-actions"
+        ><div class="organizer-tool-heading">
+          <uni-view
+            class="toolbar-link"
+            title="快捷键
+
+  Shift + 点击    区间选中
+  Ctrl + 点击     切换单帧选中
+  Ctrl + A         全选
+  Esc                清空选中
+  Space            加入/移出工作集
+  Delete           删除选中帧
+  Ctrl + D         复制选中帧"
+            ><uni-text class="toolbar-link-icon"><span>⌨</span></uni-text
+            ><uni-text class="toolbar-link-text"><span>快捷键</span></uni-text></uni-view
+          >
+        </div>
+        <uni-view class="toolbar-group toolbar-workset"
+          ><button
+            type="button"
+            class="toolbar-btn toolbar-btn-disabled"
+            title="将所有选中的帧加入或移出工作集（Space）"
+          >
+            <uni-text class="toolbar-btn-text"><span>加入工作集</span></uni-text></button
+          ><button
+            type="button"
+            class="toolbar-btn"
+            title="逐帧独立翻转工作集成员资格：已加入的变未加入，未加入的变已加入"
+          >
+            <uni-text class="toolbar-btn-text"><span>工作集反转</span></uni-text></button
+          ><button
+            type="button"
+            class="toolbar-btn"
+            title="在被选中的范围内减少帧数，按规则批量将帧移出工作集"
+          >
+            <uni-text class="toolbar-btn-text"><span>减帧</span></uni-text>
+          </button></uni-view
+        ><uni-view class="toolbar-group toolbar-order"
+          ><button type="button" class="toolbar-btn" title="按视频原顺序还原（导入帧排末尾）">
+            <uni-text class="toolbar-btn-text"><span>自动排序</span></uni-text></button
+          ><button type="button" class="toolbar-btn" title="将当前帧序列顺序翻转">
+            <uni-text class="toolbar-btn-text"><span>翻转</span></uni-text>
+          </button></uni-view
+        ><uni-view class="toolbar-group toolbar-changes"
+          ><button
+            type="button"
+            class="toolbar-btn toolbar-btn-disabled"
+            title="复制选中帧，副本紧随源帧插入（Ctrl+D）"
+          >
+            <uni-text class="toolbar-btn-text"><span>复制</span></uni-text></button
+          ><button type="button" class="toolbar-btn toolbar-btn-disabled" title="删除当前选中的帧（Delete）">
+            <uni-text class="toolbar-btn-text"><span>删除</span></uni-text></button
+          ><button type="button" class="toolbar-btn toolbar-btn-disabled" title="删除未加入工作集的帧">
+            <uni-text class="toolbar-btn-text"><span>删除未入集帧</span></uni-text>
+          </button></uni-view
+        ></uni-view
+      >
+      </details>
+      <details class="organizer-fold organizer-search-fold" open>
+        <summary class="section-label" role="button"><svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          >智能查找</summary>
+        <uni-view class="toolbar-row toolbar-row-generators"
+        >
+        <p class="organizer-find-hint">只查找工作集，不会自动删除或修改帧。</p>
+        <uni-view class="threshold-slider-wrap"
+          ><uni-text class="threshold-inline-label"><span>相似度阈值</span></uni-text
+          ><uni-slider class="threshold-slider"
+            ><div class="uni-slider-wrapper">
+              <div class="uni-slider-tap-area">
+                <div class="uni-slider-handle-wrapper">
+                  <div class="uni-slider-handle" style="left: 100%"></div>
+                  <div class="uni-slider-thumb"></div>
+                  <div class="uni-slider-track"></div>
+                </div>
+              </div>
+              <span class="uni-slider-value" style="display: none">100</span>
+            </div></uni-slider
+          ><uni-view
+            class="step2-threshold-input-wrap fp-drag-input-hint"
+            data-min="0"
+            data-max="100"
+            data-step="1"
+            data-float="0"
+            ><uni-input class="threshold-input"
+              ><div class="uni-input-wrapper">
+                <div class="uni-input-placeholder input-placeholder" style="display: none"></div>
+                <input
+                  aria-label="相似度阈值"
+                  type="number"
+                  maxlength="140"
+                  step="0.000000000000000001"
+                  enterkeyhint="done"
+                  pattern="[0-9]*"
+                  class="uni-input-input"
+                  autocomplete="off"
+                /></div></uni-input></uni-view></uni-view
+        ><uni-view class="toolbar-group"
+          ><button
+            type="button"
+            class="toolbar-btn toolbar-btn-disabled"
+            title="在工作集中查找与前后相邻帧都差异显著的孤立帧（污染帧 / 漏擦帧）"
+          >
+            <uni-text class="toolbar-btn-text"><span>寻找跳变帧</span></uni-text></button
+          ><button
+            type="button"
+            class="toolbar-btn toolbar-btn-disabled"
+            title="在工作集中查找冗余帧（与附近帧相似度 ≥ 阈值）"
+          >
+            <uni-text class="toolbar-btn-text"><span>寻找重复帧</span></uni-text></button
+          ><button
+            type="button"
+            class="toolbar-btn"
+            title="基于自相似矩阵（SSM）在工作集中查找循环帧候选，支持预览播放和裁剪到循环区间"
+          >
+            <uni-text class="toolbar-btn-text"><span>寻找循环帧</span></uni-text>
+          </button></uni-view
+        ></uni-view>
+      </details>
+    </uni-view>
+    <uni-view class="thumbnail-section"
+      ><uni-view class="thumbnail-header"
+        ><uni-view class="thumbnail-header-left"
+          ><h3 class="section-label">
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5" /></svg
+            >帧序列
+          </h3>
+          <span class="organizer-frames-hint">点选或拖动缩略图，调整帧顺序</span>
+          <uni-text class="selected-count-inline"
+            ><span>已加入工作集: {{workSetCount}} / {{totalCount}} 帧</span></uni-text
+          ></uni-view
+        ><uni-view class="thumbnail-header-right"
+          ><uni-view class="frame-tag-wrapper frame-tag-wrapper-disabled"
+            ><uni-view class="frame-tag-btn frame-tag-btn-disabled"
+              ><uni-text class="frame-tag-btn-text"><span>标记</span></uni-text
+              ><uni-view class="frame-tag-btn-arrow fp-icon-triangle-down"></uni-view></uni-view
+            ><uni-view class="frame-tag-dropdown" style="display: none"
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-cancel"
+                ><uni-view class="frame-tag-dropdown-cancel-icon fp-icon-close"></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(239, 68, 68)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(249, 115, 22)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(234, 179, 8)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(132, 204, 22)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(34, 197, 94)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(6, 182, 212)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(59, 130, 246)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(139, 92, 246)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(30, 58, 95)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(120, 113, 108)"
+                ></uni-view></uni-view
+              ><uni-view class="frame-tag-dropdown-item frame-tag-dropdown-swatch-wrap"
+                ><uni-view
+                  class="frame-tag-dropdown-swatch"
+                  style="background-color: rgb(71, 85, 105)"
+                ></uni-view></uni-view></uni-view></uni-view></uni-view></uni-view
+      ><uni-view class="step3-grid-scroll" role="region" aria-label="帧序列" tabindex="0"
+        ><uni-view class="thumbnail-grid thumbnail-grid--with-import">{{cells}}</uni-view></uni-view>
+      <div class="organizer-frame-legend">
+        <span><i class="legend-selected" aria-hidden="true"></i>蓝框：已选中</span>
+        <span><i class="legend-member" aria-hidden="true">✓</i>绿勾：已加入工作集</span>
+      </div>
+    </uni-view
+    ></uni-view
+  >
+</div>
+<uni-view data-v-bc67b3c8="" class="step-actions step2-bottom-actions"
+  ><uni-view data-v-bc67b3c8="" class="btn-primary btn-standard"
+    ><uni-text data-v-bc67b3c8="" class="btn-text-white"><span>去导出</span></uni-text></uni-view
+  ></uni-view
+>

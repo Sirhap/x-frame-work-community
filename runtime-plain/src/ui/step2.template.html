@@ -1,0 +1,30 @@
+<uni-view data-v-bc67b3c8="" class="step2-tabbar" role="tablist" aria-label="整理 / 编辑"><uni-view data-v-bc67b3c8="" class="step2-tabbar-item step2-tabbar-item-active" role="tab" aria-selected="true"><uni-text data-v-bc67b3c8="" class="step2-tabbar-icon"><span>✏️</span></uni-text><uni-text data-v-bc67b3c8="" class="step2-tabbar-text"><span>编辑</span></uni-text></uni-view><uni-view data-v-bc67b3c8="" class="step2-tabbar-item" role="tab" aria-selected="false"><uni-text data-v-bc67b3c8="" class="step2-tabbar-icon"><span>🗂️</span></uni-text><uni-text data-v-bc67b3c8="" class="step2-tabbar-text"><span>整理</span></uni-text></uni-view></uni-view><div class="edit-gallery-layout">
+  <section class="studio-edit-stage" aria-label="当前帧预览">
+    <div class="studio-edit-viewport"><canvas aria-label="当前帧画面"></canvas><span class="studio-edit-index" aria-hidden="true"></span></div>
+    <div class="studio-edit-transport">
+      <button type="button" data-edit-preview="previous" aria-label="上一帧">‹</button>
+      <button type="button" data-edit-preview="play" aria-label="播放预览" aria-pressed="false">▶</button>
+      <button type="button" data-edit-preview="next" aria-label="下一帧">›</button>
+      <span class="studio-edit-position"></span>
+    </div>
+  </section>
+  <section class="edit-gallery-main" aria-labelledby="edit-gallery-title">
+    <div class="edit-section-divider">
+      <h2 id="edit-gallery-title">帧序列</h2><span class="studio-edit-strip-note">点缩略图直接编辑</span>
+      <div class="edit-section-actions"><button type="button" class="btn-text">前往整理 →</button></div>
+    </div>
+    <uni-view data-v-bc67b3c8="" class="edit-grid-scroll">
+      <uni-view data-v-bc67b3c8="" class="thumbnail-grid">{{cells}}</uni-view>
+    </uni-view>
+  </section>
+  <aside class="edit-gallery-guide" aria-labelledby="edit-gallery-guide-title">
+    <span class="workspace-kicker">帧属性</span>
+    <h3 id="edit-gallery-guide-title">当前帧</h3>
+    <dl class="studio-edit-facts">
+      <div><dt>帧尺寸</dt><dd data-preview-fact="size"></dd></div>
+      <div><dt>工作集</dt><dd data-preview-fact="included"></dd></div>
+    </dl>
+    <button type="button" class="edit-empty-hint-clickable">编辑当前帧 <span aria-hidden="true">↗</span></button>
+    <p>编辑只作用于当前帧。要检查动作衔接或挑出多余帧，请前往整理。</p>
+  </aside>
+</div><uni-view data-v-bc67b3c8="" class="step-actions step2-bottom-actions"><uni-view data-v-6841f96f="" data-v-bc67b3c8="" class="glp-anchor"><uni-view data-v-e300be7c="" data-v-6841f96f="" class="layer-panel-anchor"><uni-view data-v-e300be7c="" class="fp-dropdown-trigger layer-panel-trigger"><uni-text data-v-e300be7c="" class="fp-dropdown-trigger-text"><span>全局图层：默认（1）</span></uni-text><uni-text data-v-e300be7c="" class="fp-dropdown-trigger-arrow"><span>▲</span></uni-text></uni-view></uni-view></uni-view><uni-view data-v-bc67b3c8="" class="btn-primary btn-standard"><uni-text data-v-bc67b3c8="" class="btn-text-white"><span>下一步</span></uni-text></uni-view></uni-view>

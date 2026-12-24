@@ -1,0 +1,306 @@
+<uni-view class="dedup-section">
+  <uni-view class="export-section">
+    <uni-view data-v-9723df6d="" class="export-layout">
+      <section data-v-9723df6d="" class="export-settings" aria-label="导出设置">
+        <uni-view class="export-format-section">
+          <uni-text class="section-label"><span>导出格式</span></uni-text>
+          <uni-view class="export-format-chips">
+            <button type="button" class="resolution-chip resolution-chip-active">
+              <uni-text class="resolution-chip-text resolution-chip-text-active"><span>ZIP</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>Sprite Sheet</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>GIF</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>MP4</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>WebM</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>APNG</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>SCML</span></uni-text>
+            </button>
+            <button type="button" class="resolution-chip">
+              <uni-text class="resolution-chip-text"><span>SVG</span></uni-text>
+            </button>
+          </uni-view>
+        </uni-view>
+        <uni-view class="export-filename-row">
+          <uni-text class="export-filename-label"><span>文件名</span></uni-text>
+          <uni-input class="export-filename-input">
+            <div class="uni-input-wrapper">
+              <div class="uni-input-placeholder input-placeholder" style="display: none"></div>
+              <input
+                aria-label="文件名"
+                type="text"
+                maxlength="140"
+                step=""
+                enterkeyhint="done"
+                class="uni-input-input"
+                autocomplete="off"
+                inputmode="text"
+              />
+            </div>
+          </uni-input>
+          <button type="button" class="export-use-video-name">
+            <uni-view class="export-checkbox"></uni-view>
+            <uni-text class="export-checkbox-label"><span>使用视频名</span></uni-text>
+          </button>
+        </uni-view>
+        <uni-view data-v-9723df6d="" class="resolution-section">
+          <uni-text data-v-9723df6d="" class="export-section-header"><span>导出分辨率</span></uni-text>
+          <uni-view data-v-9723df6d="" class="resolution-chips">
+            <button type="button" data-v-9723df6d="" class="resolution-chip resolution-chip-active">
+              <uni-text data-v-9723df6d="" class="resolution-chip-text resolution-chip-text-active">
+                <span>原始 ({{canvasSize}})</span>
+              </uni-text>
+            </button>
+            <uni-view data-v-9723df6d="" class="size-chips-box">
+
+              <uni-view data-v-9723df6d="" class="size-chips-inner">
+                <button type="button" data-v-9723df6d="" class="resolution-chip">
+                  <uni-text data-v-9723df6d="" class="resolution-chip-text"><span>64×64</span></uni-text>
+                </button>
+                <button type="button" data-v-9723df6d="" class="resolution-chip">
+                  <uni-text data-v-9723df6d="" class="resolution-chip-text"><span>128×128</span></uni-text>
+                </button>
+                <button type="button" data-v-9723df6d="" class="resolution-chip">
+                  <uni-text data-v-9723df6d="" class="resolution-chip-text"><span>256×256</span></uni-text>
+                </button>
+                <button type="button" data-v-9723df6d="" class="resolution-chip">
+                  <uni-text data-v-9723df6d="" class="resolution-chip-text"><span>512×512</span></uni-text>
+                </button>
+                <button type="button" data-v-9723df6d="" class="resolution-chip">
+                  <uni-text data-v-9723df6d="" class="resolution-chip-text"><span>自定义</span></uni-text>
+                </button>
+              </uni-view>
+            </uni-view>
+          </uni-view>
+        </uni-view>
+        <uni-view data-v-9723df6d="" class="resolution-expand">
+          <uni-view class="zip-settings-panel">
+            <uni-text class="zip-settings-title"><span>ZIP 导出设置</span></uni-text>
+            <uni-view class="sheet-row">
+              <uni-text class="sheet-setting-label">
+                <span>
+                  图片命名
+                  <uni-text
+                    class="info-tip"
+                    title="配置每张图片的命名规则，序号配置请用占位符：
+{n} 序号从1开始
+{n0} 序号从0开始
+{n:03} 补零到3位
+{n:auto} 按总帧数位数自动补零
+无占位符会自动在命名后添加序号"
+                  >
+                    <span>?</span>
+                  </uni-text>
+                </span>
+              </uni-text>
+              <uni-input class="sheet-naming-input">
+                <div class="uni-input-wrapper">
+                  <div
+                    class="uni-input-placeholder input-placeholder"
+                    data-v-9723df6d=""
+                    style="display: none"
+                  ></div>
+                  <input
+                    aria-label="图片命名"
+                    type="text"
+                    maxlength="140"
+                    step=""
+                    enterkeyhint="done"
+                    class="uni-input-input"
+                    autocomplete="off"
+                    inputmode="text"
+                  />
+                </div>
+              </uni-input>
+            </uni-view>
+            <uni-view class="sheet-naming-preview">
+              <uni-text class="sheet-naming-preview-text"><span>{{frameNames}}</span></uni-text>
+            </uni-view>
+            <uni-view class="sheet-row">
+              <uni-text class="sheet-setting-label"><span>图片质量</span></uni-text>
+              <uni-view class="seg-control">
+                <button
+                  type="button"
+                  class="seg-item seg-item-active"
+                  title="保留全部色彩（32 位 RGBA），画质无损，文件较大"
+                >
+                  <uni-text class="seg-item-text seg-item-text-active"><span>PNG-32</span></uni-text>
+                </button>
+                <button
+                  type="button"
+                  class="seg-item"
+                  title="压缩为 256 色调色板（8 位索引色），文件可缩小约 60-80%，色彩丰富的画面可能出现色带"
+                >
+                  <uni-text class="seg-item-text"><span>PNG-8</span></uni-text>
+                </button>
+              </uni-view>
+            </uni-view>
+            <uni-view class="sheet-row">
+              <uni-text class="sheet-setting-label">
+                <span>
+                  无损压缩
+                  <uni-text
+                    class="info-tip"
+                    title="重新压缩 PNG 数据流，不改变任何像素，仅减小文件体积。
+标准：快速压缩（约3-8%缩减）；
+最高：极致压缩（约8-15%缩减，较慢）。"
+                  >
+                    <span>?</span>
+                  </uni-text>
+                </span>
+              </uni-text>
+              <uni-view class="seg-control">
+                <button type="button" class="seg-item">
+                  <uni-text class="seg-item-text"><span>关闭</span></uni-text>
+                </button>
+                <button type="button" class="seg-item seg-item-active">
+                  <uni-text class="seg-item-text seg-item-text-active"><span>标准</span></uni-text>
+                </button>
+                <button type="button" class="seg-item">
+                  <uni-text class="seg-item-text"><span>最高</span></uni-text>
+                </button>
+              </uni-view>
+            </uni-view>
+          </uni-view>
+        </uni-view>
+      </section>
+      <uni-view data-v-9723df6d="" class="export-preview-sticky">
+        <uni-view data-v-b5ed1eee="" data-v-9723df6d="" class="export-preview-section">
+          <uni-view data-v-b5ed1eee="" class="export-preview-title-row">
+            <uni-text data-v-b5ed1eee="" class="export-preview-title"><span>导出预览</span></uni-text>
+            <uni-text data-v-b5ed1eee="" class="export-preview-dim">
+              <span>{{canvasSizeSpaced}}</span>
+            </uni-text>
+            <uni-text data-v-b5ed1eee="" class="export-preview-dim"><span>·</span></uni-text>
+            <uni-text data-v-b5ed1eee="" class="export-preview-dim"><span>时长 0.70s</span></uni-text>
+          </uni-view>
+          <uni-view data-v-b5ed1eee="" class="export-preview-canvas-wrap">
+            <div class="export-preview-canvas-inner fp-canvas-frame">
+              <canvas class="export-preview-canvas"></canvas>
+              <div class="fp-canvas-frame-corner fp-canvas-frame-corner-tl"></div>
+              <div class="fp-canvas-frame-corner fp-canvas-frame-corner-tr"></div>
+              <div class="fp-canvas-frame-corner fp-canvas-frame-corner-bl"></div>
+              <div class="fp-canvas-frame-corner fp-canvas-frame-corner-br"></div>
+            </div>
+          </uni-view>
+          <uni-view data-v-b5ed1eee="" class="export-preview-nav">
+            <button type="button" aria-label="上一帧" data-v-b5ed1eee="" class="export-preview-nav-btn">
+              <uni-view data-v-b5ed1eee="" class="export-preview-nav-icon fp-icon-triangle-left"></uni-view>
+            </button>
+            <uni-text data-v-b5ed1eee="" class="export-preview-frame-info"><span>第</span></uni-text>
+            <uni-view
+              data-v-b5ed1eee=""
+              class="export-preview-frame-input-wrap fp-drag-input-hint"
+              data-min="1"
+              data-max="2"
+              data-step="1"
+              data-float="0"
+            >
+              <uni-input data-v-b5ed1eee="" class="export-preview-frame-input">
+                <div class="uni-input-wrapper">
+                  <div
+                    class="uni-input-placeholder input-placeholder"
+                    data-v-b5ed1eee=""
+                    data-v-9723df6d=""
+                    style="display: none"
+                  ></div>
+                  <input
+                    aria-label="预览帧号"
+                    type="number"
+                    maxlength="140"
+                    step="0.000000000000000001"
+                    enterkeyhint="done"
+                    pattern="[0-9]*"
+                    class="uni-input-input"
+                    autocomplete="off"
+                  />
+                </div>
+              </uni-input>
+            </uni-view>
+            <uni-text data-v-b5ed1eee="" class="export-preview-frame-info"><span>/2帧</span></uni-text>
+            <button type="button" aria-label="下一帧" data-v-b5ed1eee="" class="export-preview-nav-btn">
+              <uni-view data-v-b5ed1eee="" class="export-preview-nav-icon fp-icon-triangle-right"></uni-view>
+            </button>
+            <uni-slider data-v-b5ed1eee="" class="export-preview-frame-slider">
+              <div class="uni-slider-wrapper">
+                <div class="uni-slider-tap-area">
+                  <div class="uni-slider-handle-wrapper">
+                    <div class="uni-slider-handle" style="left: 0%"></div>
+                    <div
+                      class="uni-slider-thumb"
+                      style="width: 16px; height: 16px; margin-left: -8px; margin-top: -8px; left: 0%"
+                    ></div>
+                    <div class="uni-slider-track" style="width: 0%; background-color: var(--fp-brand)"></div>
+                  </div>
+                </div>
+                <span class="uni-slider-value" style="display: none">1</span>
+              </div>
+            </uni-slider>
+            <uni-view data-v-b5ed1eee="" class="export-preview-play-btn">
+              <uni-view data-v-92c22fe6="" data-v-b5ed1eee="" class="play-icon-root">
+                <uni-view data-v-92c22fe6="" class="play-icon-triangle"></uni-view>
+              </uni-view>
+            </uni-view>
+          </uni-view>
+          <uni-view data-v-b5ed1eee="" class="export-preview-speed-row">
+            <uni-text data-v-b5ed1eee="" class="export-preview-speed-label"><span>播放速度:</span></uni-text>
+            <uni-text data-v-b5ed1eee="" class="export-preview-speed-text"><span>慢</span></uni-text>
+            <uni-slider data-v-b5ed1eee="" class="export-preview-speed-slider">
+              <div class="uni-slider-wrapper">
+                <div class="uni-slider-tap-area">
+                  <div class="uni-slider-handle-wrapper">
+                    <div class="uni-slider-handle" style="left: 33.3333%"></div>
+                    <div
+                      class="uni-slider-thumb"
+                      style="width: 16px; height: 16px; margin-left: -8px; margin-top: -8px; left: 33.3333%"
+                    ></div>
+                    <div
+                      class="uni-slider-track"
+                      style="width: 33.3333%; background-color: var(--fp-brand)"
+                    ></div>
+                  </div>
+                </div>
+                <span class="uni-slider-value" style="display: none">200</span>
+              </div>
+            </uni-slider>
+            <uni-text data-v-b5ed1eee="" class="export-preview-speed-text"><span>快</span></uni-text>
+          </uni-view>
+        </uni-view>
+        <uni-view data-v-5882a491="" data-v-9723df6d="" class="compare-panel compare-panel-collapsed">
+          <button type="button" data-v-5882a491="" class="compare-panel-header">
+            <uni-text data-v-5882a491="" class="compare-panel-title"><span>对比预览</span></uni-text>
+            <uni-view data-v-5882a491="" class="compare-panel-toggle fp-icon-triangle-right"></uni-view>
+          </button>
+        </uni-view>
+      </uni-view>
+    </uni-view>
+    <uni-view class="step-actions export-actions-divider" aria-live="polite">
+      <button type="button" class="btn-primary btn-standard">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </svg>
+        <uni-text class="btn-text-white"><span>导出 ZIP</span></uni-text>
+      </button>
+    </uni-view>
+  </uni-view>
+</uni-view>

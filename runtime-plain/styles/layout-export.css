@@ -1,0 +1,268 @@
+/* Export owns its available width; the workspace rail may be beside or above it. */
+.export-section {
+  container: export / inline-size;
+  padding: 0;
+}
+
+.export-section > .export-layout[data-v-9723df6d] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.export-layout .export-settings,
+.export-layout .export-preview-sticky {
+  min-width: 0;
+  max-width: none;
+  padding: clamp(12px, 1.7cqi, 20px);
+  margin: 0;
+  position: static;
+  background: var(--fp-surface);
+}
+
+@container export (min-width: 810px) {
+  .export-section > .export-layout[data-v-9723df6d] {
+    grid-template-columns: minmax(400px, min(45%, 560px)) minmax(0, 1fr);
+  }
+
+  .export-layout .export-preview-sticky {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* One aligned set of controls, including format-specific panels mounted at runtime. */
+.export-layout .export-settings {
+  container: output / inline-size;
+  background-color: var(--fp-bg-muted);
+}
+
+.export-settings .export-format-section,
+.export-settings .resolution-section,
+.export-settings .resolution-expand,
+.export-settings .export-filename-row {
+  margin: 0;
+  padding: 0;
+}
+
+.export-settings .export-filename-row,
+.export-settings .resolution-section {
+  margin-top: 16px;
+}
+
+.export-settings .section-label,
+.export-settings .export-section-header,
+.export-settings .export-filename-label {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--fp-ink);
+}
+
+.export-settings .export-format-chips {
+  display: grid;
+  grid-template-columns: 1fr minmax(max-content, 1fr) 1fr 1fr;
+  padding: 0;
+  gap: 6px;
+}
+
+.export-settings .export-format-chips.fp-single-formats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.export-settings .export-format-chips button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.export-settings .resolution-chip {
+  font-family: inherit;
+  height: 34px;
+  border-radius: var(--fp-radius-sm);
+  padding-inline: 6px;
+}
+
+/* The base uni-text style preserves source newlines, even around inline hints. */
+.export-settings :is(.resolution-chip-text, .sheet-setting-label, .info-tip) { white-space: nowrap; }
+
+.export-settings .resolution-chip:not(.resolution-chip-active, :hover) {
+  background: var(--fp-surface);
+}
+
+.export-settings .export-filename-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.export-settings .export-filename-label { margin: 0; }
+.export-settings .export-use-video-name {
+  grid-area: 1 / 2;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.export-settings .export-checkbox { width: 15px; height: 15px; }
+.export-settings .export-checkbox-checked { color: white; background: var(--fp-brand); border-color: var(--fp-brand); }
+.export-settings .export-filename-input:has(:disabled) { opacity: .65; }
+.export-settings .export-filename-input { grid-column: 1 / -1; }
+.export-settings .export-filename-input,
+.export-settings .sheet-naming-input {
+  min-width: 0;
+  max-width: none;
+  height: 34px;
+  border-radius: var(--fp-radius-sm);
+  background-color: var(--fp-surface);
+}
+.export-settings uni-input:focus-within { border-color: var(--fp-brand); }
+
+.export-settings .resolution-chips {
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+}
+
+.export-settings .size-chips-box {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.export-settings .size-chips-inner { flex: 1; min-width: 0; }
+.export-settings .size-chips-inner .resolution-chip { flex: 1 0 63px; height: 30px; }
+
+.export-settings .zip-settings-panel,
+.export-settings .fp-export-format-card,
+.export-settings .fp-svg-settings {
+  margin: 16px 0 0;
+  max-width: none;
+  padding: 14px 0 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--fp-border);
+  background: none;
+}
+
+.export-settings .seg-item { font-family: inherit; border-width: 0 1px 0 0; min-height: 30px; }
+.export-settings .seg-item:last-child { border-right: 0; }
+.export-settings .seg-item:not(.seg-item-active, :hover) { background: var(--fp-surface); }
+.export-settings .sheet-setting-label { width: 96px; }
+.export-settings .sheet-naming-preview { margin-left: 102px; overflow-wrap: anywhere; }
+.export-settings .fp-custom-export-dimensions,
+.export-settings .fp-mp4-background { margin: 12px 0 0; flex-wrap: wrap; }
+.export-settings .fp-export-choices > uni-view { min-width: 0; }
+/* The choices renderer sets the selected color inline. */
+.export-settings .fp-export-choices button[aria-pressed="true"] {
+  background-color: var(--fp-brand) !important;
+  border-color: var(--fp-brand) !important;
+}
+
+@container output (max-width: 376px) {
+  .export-settings .size-chips-inner .resolution-chip { flex-basis: 76px; }
+}
+
+@container output (max-width: 280px) {
+  .export-settings .sheet-setting-label { width: 100%; }
+  .export-settings .sheet-row { flex-wrap: wrap; }
+  .export-settings .sheet-naming-preview { margin-left: 0; }
+  .export-settings .fp-sheet-spacing span { margin-left: 0; }
+}
+
+@container output (max-width: 254px) {
+  .export-settings .export-format-chips { grid-template-columns: 1fr 1fr; }
+  .export-settings .export-format-chips.fp-single-formats { grid-template-columns: 1fr 1fr; }
+}
+
+/* Keep the source-sized canvas and its comparison overlay on the same stage. */
+.export-layout .export-preview-title-row {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+.export-layout .export-preview-title { font-size: 15px; color: var(--fp-ink); margin-right: auto; }
+.export-layout .export-preview-dim {
+  color: var(--fp-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.export-layout .export-preview-canvas-wrap,
+.export-layout .fp-sheet-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  min-height: clamp(224px, 34cqi, 350px);
+  background: var(--fp-stage);
+  border-radius: var(--fp-radius-md);
+}
+
+.export-layout .export-preview-nav { margin-top: 14px; }
+.export-layout .export-preview-frame-slider { min-width: 0; }
+.export-layout .export-preview-play-btn { margin: 0; }
+.export-layout .export-preview-speed-row { margin-top: 12px; }
+.export-layout .compare-panel { border-color: var(--fp-panel-line); border-radius: var(--fp-radius-md); }
+.export-layout .compare-panel-header {
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  color: var(--fp-text-secondary);
+}
+.export-layout .compare-panel-header:focus-visible,
+.export-settings .seg-item:focus-visible { outline-offset: -2px; }
+
+@container export (max-width: 410px) {
+  .export-layout .export-preview-nav { flex-wrap: wrap; justify-content: center; }
+  .export-layout .export-preview-frame-slider { flex-basis: 100%; order: -1; }
+  .export-layout .export-preview-play-btn { margin-left: auto; }
+  .export-layout .fp-compare-toolbar,
+  .export-layout .fp-compare-tint { flex-wrap: wrap; }
+}
+
+.export-section .export-actions-divider {
+  padding-top: 14px;
+  border-top-color: var(--fp-panel-line);
+  margin-top: 16px;
+}
+.export-actions-divider > .btn-standard {
+  min-width: 180px;
+  gap: 8px;
+  font: inherit;
+  color: var(--fp-surface);
+  border: 0;
+}
+.export-actions-divider .exporting,
+.export-actions-divider .export-done { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.export-actions-divider .export-progress-row,
+.export-actions-divider .export-progress-bar-wrap,
+.export-actions-divider .export-done,
+.export-actions-divider .export-done-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.export-actions-divider .export-progress-bar-wrap,
+.export-actions-divider .progress-bar-bg,
+.export-actions-divider .export-done-info { flex: 1; min-width: 0; }
+.export-actions-divider .progress-bar-bg { height: 6px; border-radius: 3px; background: var(--fp-bg-subtle); }
+.export-actions-divider .progress-bar-fill { height: 100%; border-radius: inherit; background: var(--fp-brand); }
+.export-actions-divider .btn-text-danger { color: var(--fp-danger); }
+.export-actions-divider .export-done-title { display: block; color: var(--fp-success); font-weight: 600; }
+.export-actions-divider .export-done-detail { color: var(--fp-text-muted); }
+.export-actions-divider .export-done-actions { flex-wrap: wrap; }
+
+@container export (max-width: 530px) {
+  .export-actions-divider > .btn-standard { width: 100%; }
+  .export-actions-divider .export-done { flex-direction: column; align-items: start; }
+}
